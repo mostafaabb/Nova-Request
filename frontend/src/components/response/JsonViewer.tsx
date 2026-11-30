@@ -65,7 +65,7 @@ function ToggleButton({
       onClick={onClick}
       aria-expanded={expanded}
       aria-label={label}
-      className="-ml-4 mr-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded text-muted-foreground/70 transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+      className="-ml-4 mr-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
     >
       {expanded ? (
         <ChevronDown className="h-3 w-3" aria-hidden />
@@ -143,7 +143,7 @@ function JsonCollection({
         <>
           <div className="ml-[0.45rem] border-l border-border/70 pl-3">
             {entries.map(([key, value], index) => (
-              <div key={key} className="group flex items-start rounded-sm hover:bg-surface-2/30">
+              <div key={key} className="group flex items-start rounded-sm hover:bg-surface-3/50">
                 <div className="min-w-0 flex-1 break-words py-px">
                   {variant === 'object' ? (
                     <>

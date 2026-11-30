@@ -144,8 +144,8 @@ export function ShareCollectionDialog({
             </div>
           </>
         ) : (
-          <div className="flex flex-col items-center rounded-lg border border-dashed border-border bg-surface-2/30 px-6 py-8 text-center">
-            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground">
+          <div className="flex flex-col items-center rounded-md border border-dashed border-border bg-surface-2 px-6 py-8 text-center">
+            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-md border border-primary/20 bg-accent text-accent-foreground">
               <Link2 className="h-[18px] w-[18px]" aria-hidden />
             </span>
             <p className="text-[13px] font-semibold">No public link yet</p>

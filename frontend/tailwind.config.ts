@@ -10,47 +10,47 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        border: 'hsl(var(--border))',
-        'border-strong': 'hsl(var(--border-strong))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
+        border: 'hsl(var(--border) / <alpha-value>)',
+        'border-strong': 'hsl(var(--border-strong) / <alpha-value>)',
+        input: 'hsl(var(--input) / <alpha-value>)',
+        ring: 'hsl(var(--ring) / <alpha-value>)',
+        background: 'hsl(var(--background) / <alpha-value>)',
+        foreground: 'hsl(var(--foreground) / <alpha-value>)',
         surface: {
-          DEFAULT: 'hsl(var(--surface))',
-          2: 'hsl(var(--surface-2))',
-          3: 'hsl(var(--surface-3))',
+          DEFAULT: 'hsl(var(--surface) / <alpha-value>)',
+          2: 'hsl(var(--surface-2) / <alpha-value>)',
+          3: 'hsl(var(--surface-3) / <alpha-value>)',
         },
         primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
-          hover: 'hsl(var(--primary-hover))',
+          DEFAULT: 'hsl(var(--primary) / <alpha-value>)',
+          foreground: 'hsl(var(--primary-foreground) / <alpha-value>)',
+          hover: 'hsl(var(--primary-hover) / <alpha-value>)',
         },
         secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
+          DEFAULT: 'hsl(var(--secondary) / <alpha-value>)',
+          foreground: 'hsl(var(--secondary-foreground) / <alpha-value>)',
         },
         muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
+          DEFAULT: 'hsl(var(--muted) / <alpha-value>)',
+          foreground: 'hsl(var(--muted-foreground) / <alpha-value>)',
         },
         accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
+          DEFAULT: 'hsl(var(--accent) / <alpha-value>)',
+          foreground: 'hsl(var(--accent-foreground) / <alpha-value>)',
         },
         destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
-          foreground: 'hsl(var(--destructive-foreground))',
+          DEFAULT: 'hsl(var(--destructive) / <alpha-value>)',
+          foreground: 'hsl(var(--destructive-foreground) / <alpha-value>)',
         },
         success: {
-          DEFAULT: 'hsl(var(--success))',
-          foreground: 'hsl(var(--success-foreground))',
+          DEFAULT: 'hsl(var(--success) / <alpha-value>)',
+          foreground: 'hsl(var(--success-foreground) / <alpha-value>)',
         },
         warning: {
-          DEFAULT: 'hsl(var(--warning))',
-          foreground: 'hsl(var(--warning-foreground))',
+          DEFAULT: 'hsl(var(--warning) / <alpha-value>)',
+          foreground: 'hsl(var(--warning-foreground) / <alpha-value>)',
         },
-        sidebar: 'hsl(var(--sidebar))',
+        sidebar: 'hsl(var(--sidebar) / <alpha-value>)',
       },
       fontFamily: {
         sans: [
@@ -63,33 +63,33 @@ const config: Config = {
           'sans-serif',
         ],
         mono: [
+          'var(--font-mono)',
           'ui-monospace',
           'SFMono-Regular',
           'Cascadia Code',
           'Cascadia Mono',
-          'Roboto Mono',
           'Menlo',
           'Consolas',
           'monospace',
         ],
       },
       fontSize: {
-        '2xs': ['0.6875rem', { lineHeight: '1rem', letterSpacing: '0.01em' }],
-        '3xs': ['0.625rem', { lineHeight: '0.875rem', letterSpacing: '0.02em' }],
+        '2xs': ['0.75rem', { lineHeight: '1.0625rem' }],
+        '3xs': ['0.6875rem', { lineHeight: '1rem' }],
       },
       borderRadius: {
         sm: '0.375rem',
-        md: '0.5rem',
-        lg: '0.625rem',
-        xl: '0.75rem',
+        md: '0.375rem',
+        lg: '0.5rem',
+        xl: '0.625rem',
         '2xl': '1rem',
       },
       boxShadow: {
-        panel: '0 1px 2px hsl(0 0% 0% / 0.16), 0 8px 24px -18px hsl(0 0% 0% / 0.5)',
+        panel: '0 1px 2px hsl(224 37% 7% / 0.07)',
         raised:
-          '0 1px 1px hsl(0 0% 0% / 0.2), 0 12px 32px -16px hsl(0 0% 0% / 0.55)',
+          '0 2px 8px hsl(224 37% 7% / 0.14)',
         popover:
-          '0 1px 2px hsl(0 0% 0% / 0.25), 0 16px 48px -16px hsl(0 0% 0% / 0.6)',
+          '0 12px 30px -12px hsl(224 44% 5% / 0.48), 0 2px 5px hsl(224 37% 7% / 0.08)',
         inset: 'inset 0 1px 0 hsl(0 0% 100% / 0.03)',
       },
       keyframes: {
@@ -98,8 +98,8 @@ const config: Config = {
           to: { opacity: '1' },
         },
         'scale-in': {
-          from: { opacity: '0', transform: 'translateY(4px) scale(0.985)' },
-          to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+          from: { opacity: '0' },
+          to: { opacity: '1' },
         },
         'slide-down': {
           from: { opacity: '0', transform: 'translateY(-4px)' },

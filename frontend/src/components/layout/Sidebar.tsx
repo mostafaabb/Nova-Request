@@ -65,11 +65,16 @@ export function Sidebar({
     <aside
       className={cn(
         'flex h-full min-h-0 flex-col border-border bg-sidebar',
-        isMobile ? 'w-[min(88vw,20rem)] border-r shadow-2xl' : 'border-r'
+        isMobile ? 'w-[min(88vw,20rem)] border-r shadow-popover' : 'border-r'
       )}
       aria-label="Workspace navigation"
     >
-      <div className="flex h-14 shrink-0 items-center gap-2 border-b border-border px-3">
+      <div
+        className={cn(
+          'flex shrink-0 items-center gap-2 border-b border-border px-3',
+          collapsed ? 'flex-col px-1.5 py-2' : 'h-16'
+        )}
+      >
         {isMobile ? (
           <>
             <NovaMark size={28} />
@@ -89,18 +94,21 @@ export function Sidebar({
             <button
               type="button"
               onClick={onOpenWorkspace}
-              className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-1 py-1 text-left transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+              className={cn(
+                'flex min-w-0 items-center gap-2 rounded-md px-1.5 py-1 text-left transition-colors hover:bg-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                !collapsed && 'flex-1'
+              )}
               title="Workspace settings"
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-3xs font-semibold uppercase text-muted-foreground">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-accent font-mono text-xs font-semibold uppercase text-accent-foreground">
                 {(activeWorkspace?.name || 'Nova').slice(0, 2)}
               </span>
               {!collapsed ? (
                 <span className="min-w-0">
-                  <span className="block truncate text-xs font-semibold">
+                  <span className="block truncate text-[13px] font-semibold">
                     {activeWorkspace?.name || 'Workspace'}
                   </span>
-                  <span className="block truncate text-3xs capitalize text-muted-foreground">
+                  <span className="block truncate text-xs capitalize text-muted-foreground">
                     {activeWorkspace?.role || 'No workspace'}
                     {activeWorkspace ? ` · ${activeWorkspace.memberCount} members` : ''}
                   </span>
@@ -125,7 +133,7 @@ export function Sidebar({
         )}
       </div>
 
-      <nav className="shrink-0 space-y-0.5 p-2" aria-label="Primary">
+      <nav className="shrink-0 space-y-0 px-2.5 py-2" aria-label="Primary">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive =
@@ -140,7 +148,7 @@ export function Sidebar({
               aria-current={isActive ? 'page' : undefined}
               title={collapsed ? item.label : undefined}
               className={cn(
-                'relative flex h-9 items-center gap-2.5 rounded-md px-2.5 text-xs font-medium transition-colors',
+                'relative flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] font-medium transition-colors',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
                 isActive
                   ? 'bg-accent text-accent-foreground'
@@ -150,7 +158,7 @@ export function Sidebar({
             >
               {isActive ? (
                 <span
-                  className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-r-full bg-primary"
+                  className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-r bg-primary"
                   aria-hidden
                 />
               ) : null}
@@ -174,7 +182,7 @@ export function Sidebar({
         onNavigate={onNavigate}
       />
 
-      <div className="shrink-0 border-t border-border p-2.5">
+      <div className="shrink-0 border-t border-border bg-surface-2/55 p-2.5">
         {collapsed ? (
           <Button
             variant="ghost"

@@ -5,7 +5,7 @@ export function NovaMark({ className, size = 30 }: { className?: string; size?: 
   return (
     <span
       className={cn(
-        'relative inline-flex shrink-0 items-center justify-center rounded-[9px] border border-primary/25 bg-primary/[0.09] text-primary',
+        'relative inline-flex shrink-0 items-center justify-center rounded-md bg-[hsl(var(--brand-fill))] text-[hsl(var(--brand-ink))]',
         className
       )}
       style={{ width: size, height: size }}
@@ -18,13 +18,13 @@ export function NovaMark({ className, size = 30 }: { className?: string; size?: 
         fill="none"
       >
         <path
-          d="M6 18V6l12 12V6"
+          d="M5 18.5V6.5l14 12v-7"
           stroke="currentColor"
-          strokeWidth="2.6"
+          strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="18.4" cy="5.6" r="2.1" fill="currentColor" />
+        <path d="M19 2.5 20 5l2.5 1L20 7l-1 2.5L18 7l-2.5-1L18 5z" fill="currentColor" />
       </svg>
     </span>
   );
@@ -48,11 +48,11 @@ export function NovaLogo({
       )}
       aria-label="Nova Request home"
     >
-      <NovaMark size={30} className="transition-colors group-hover:border-primary/40" />
+      <NovaMark size={30} className="transition-opacity group-hover:opacity-90" />
       {!compact ? (
-        <span className="flex min-w-0 items-baseline gap-1.5">
-          <span className="text-[15px] font-semibold tracking-[-0.02em]">Nova</span>
-          <span className="text-[13px] font-medium tracking-[-0.01em] text-muted-foreground">
+        <span className="flex min-w-0 items-baseline gap-1">
+          <span className="text-[15px] font-bold tracking-[-0.025em]">Nova</span>
+          <span className="text-[15px] font-medium tracking-[-0.025em] text-muted-foreground">
             Request
           </span>
         </span>

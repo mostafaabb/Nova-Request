@@ -28,7 +28,7 @@ export function PendingInvitationsBanner() {
   if (!myInvitations.length) return null;
 
   return (
-    <div className="mb-3 space-y-3 rounded-xl border border-primary/30 bg-gradient-to-r from-primary/[0.07] to-transparent px-4 py-4">
+    <div className="mb-3 space-y-3 rounded-lg border border-primary/25 border-l-2 border-l-primary bg-accent px-4 py-4">
       <div className="flex items-center gap-2">
         <Users className="h-4 w-4 text-primary shrink-0" aria-hidden />
         <p className="text-sm font-semibold text-foreground">Workspace invitations</p>
@@ -37,7 +37,7 @@ export function PendingInvitationsBanner() {
         {myInvitations.map((inv) => (
           <li
             key={inv.id}
-            className="flex flex-col gap-3 rounded-lg border border-border/80 bg-background/80 px-3 py-3 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-3 rounded-md border border-border bg-surface px-3 py-3 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="min-w-0">
               <p className="font-semibold text-foreground truncate">{inv.workspace.name}</p>

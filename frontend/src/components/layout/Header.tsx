@@ -11,16 +11,13 @@ import {
   History,
   LogOut,
   Menu,
-  Monitor,
-  Moon,
   Settings2,
-  Sun,
   Users,
 } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { useEnvironmentStore } from '@/store/environmentStore';
 import { useWorkspaceStore } from '@/store/workspaceStore';
-import { useTheme } from '@/components/ThemeProvider';
+
 import { NovaLogo, NovaMark } from '@/components/brand/NovaLogo';
 import { Button } from '@/components/ui/Button';
 import {
@@ -32,9 +29,6 @@ import {
   DropdownRadioGroup,
   DropdownRadioItem,
   DropdownSeparator,
-  DropdownSub,
-  DropdownSubContent,
-  DropdownSubTrigger,
   DropdownTrigger,
 } from '@/components/ui/Dropdown';
 import { cn, getInitials } from '@/lib/utils';
@@ -63,7 +57,6 @@ export function Header({ onOpenSidebar, onOpenWorkspace, onOpenEnvironment }: He
     activeEnvironmentId,
     setActiveEnvironment,
   } = useEnvironmentStore();
-  const { theme, setTheme, resolvedTheme } = useTheme();
 
   const activeWorkspace = useMemo(
     () => workspaces.find((workspace) => workspace.id === activeWorkspaceId) || workspaces[0],
@@ -81,7 +74,7 @@ export function Header({ onOpenSidebar, onOpenWorkspace, onOpenEnvironment }: He
   };
 
   return (
-    <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background px-2.5 sm:px-4">
+    <header className="flex h-14 shrink-0 items-center gap-1.5 border-b border-border bg-surface px-2.5 sm:gap-2 sm:px-4">
       <Button
         variant="ghost"
         size="icon"
@@ -92,10 +85,10 @@ export function Header({ onOpenSidebar, onOpenWorkspace, onOpenEnvironment }: He
         <Menu className="h-4 w-4" aria-hidden />
       </Button>
 
-      <NovaLogo className="hidden md:inline-flex" />
+      <NovaLogo className="hidden shrink-0 md:inline-flex" />
       <Link
         href="/dashboard"
-        className="inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/65 md:hidden"
+        className="inline-flex shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
         aria-label="Nova Request home"
       >
         <NovaMark size={28} />
@@ -109,11 +102,11 @@ export function Header({ onOpenSidebar, onOpenWorkspace, onOpenEnvironment }: He
             <Button
               variant="ghost"
               size="sm"
-              className="max-w-[10.5rem] gap-1.5 px-2 text-muted-foreground sm:max-w-[15rem]"
+              className="max-w-full gap-1.5 px-2 text-foreground sm:max-w-[15rem]"
               aria-label="Switch workspace"
             >
-              <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden />
-              <span className="truncate text-xs font-medium">
+              <Building2 className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
+              <span className="truncate text-[13px] font-medium">
                 {activeWorkspace?.name || 'No workspace'}
               </span>
               <ChevronRight
@@ -160,16 +153,16 @@ export function Header({ onOpenSidebar, onOpenWorkspace, onOpenEnvironment }: He
         </span>
       </div>
 
-      <div className="ml-auto flex items-center gap-1">
+      <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
         <Dropdown>
           <DropdownTrigger asChild>
             <Button
-              variant="ghost"
+              variant="outline"
               size="sm"
-              className="hidden max-w-[12rem] gap-1.5 px-2 text-muted-foreground sm:inline-flex"
+              className="mr-1 hidden max-w-[12rem] gap-1.5 bg-surface-2 px-2.5 text-muted-foreground sm:inline-flex"
               aria-label="Switch environment"
             >
-              <Globe2 className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              <Globe2 className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
               <span className="truncate text-xs font-medium">
                 {activeEnvironmentId ? activeEnvironment?.name : 'Globals only'}
               </span>
@@ -223,30 +216,15 @@ export function Header({ onOpenSidebar, onOpenWorkspace, onOpenEnvironment }: He
           <History className="h-4 w-4" aria-hidden />
         </Button>
 
-        <Button
-          variant="ghost"
-          size="icon"
-          className="text-muted-foreground"
-          onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-          aria-label={resolvedTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-          title={resolvedTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-        >
-          {resolvedTheme === 'dark' ? (
-            <Sun className="h-4 w-4" aria-hidden />
-          ) : (
-            <Moon className="h-4 w-4" aria-hidden />
-          )}
-        </Button>
-
         <Dropdown>
           <DropdownTrigger asChild>
             <Button
               variant="ghost"
               size="sm"
-              className="ml-0.5 h-8 gap-2 rounded-full px-1.5 text-muted-foreground sm:pr-2.5"
+              className="ml-0.5 h-8 gap-2 px-1.5 text-muted-foreground sm:pr-2.5"
               aria-label="Account menu"
             >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-3xs font-semibold text-primary">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-primary/25 bg-accent text-3xs font-semibold text-accent-foreground">
                 {getInitials(user?.name, user?.email)}
               </span>
               <span className="hidden max-w-24 truncate text-xs font-medium text-foreground md:block">
@@ -274,33 +252,6 @@ export function Header({ onOpenSidebar, onOpenWorkspace, onOpenEnvironment }: He
               <Clock3 className="h-3.5 w-3.5" aria-hidden />
               Request history
             </DropdownItem>
-            <DropdownSeparator />
-            <DropdownSub>
-              <DropdownSubTrigger>
-                {resolvedTheme === 'dark' ? (
-                  <Moon className="h-3.5 w-3.5" aria-hidden />
-                ) : (
-                  <Sun className="h-3.5 w-3.5" aria-hidden />
-                )}
-                Theme
-              </DropdownSubTrigger>
-              <DropdownSubContent>
-                <DropdownRadioGroup value={theme} onValueChange={(value) => setTheme(value as typeof theme)}>
-                  <DropdownRadioItem value="light">
-                    <Sun className="h-3.5 w-3.5" aria-hidden />
-                    Light
-                  </DropdownRadioItem>
-                  <DropdownRadioItem value="dark">
-                    <Moon className="h-3.5 w-3.5" aria-hidden />
-                    Dark
-                  </DropdownRadioItem>
-                  <DropdownRadioItem value="system">
-                    <Monitor className="h-3.5 w-3.5" aria-hidden />
-                    System
-                  </DropdownRadioItem>
-                </DropdownRadioGroup>
-              </DropdownSubContent>
-            </DropdownSub>
             <DropdownSeparator />
             <DropdownItem destructive onSelect={handleSignOut}>
               <LogOut className="h-3.5 w-3.5" aria-hidden />

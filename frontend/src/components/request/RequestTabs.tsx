@@ -9,7 +9,7 @@ export function RequestTabs() {
 
   return (
     <div
-      className="flex min-h-10 shrink-0 items-stretch overflow-x-auto border-b border-border bg-surface-2/35 no-scrollbar"
+      className="section-bar scrollbar-thin flex min-h-10 shrink-0 items-stretch overflow-x-auto"
       role="tablist"
       aria-label="Open requests"
     >
@@ -21,8 +21,8 @@ export function RequestTabs() {
           <div
             key={tab.id}
             className={cn(
-              'group relative flex min-w-[9.5rem] max-w-[15rem] items-center border-r border-border/80 transition-colors',
-              isActive ? 'bg-background' : 'hover:bg-surface-2/70'
+              'group relative flex min-h-10 min-w-[9.5rem] max-w-[16rem] flex-none items-center border-r border-border transition-colors',
+              isActive ? 'bg-surface' : 'hover:bg-surface-3'
             )}
           >
             {isActive ? (
@@ -41,16 +41,15 @@ export function RequestTabs() {
             >
               <span
                 className={cn(
-                  'shrink-0 font-mono text-3xs font-bold tracking-tight',
-                  getMethodColor(tab.method),
-                  !isActive && 'opacity-70'
+                  'shrink-0 font-mono text-3xs font-bold',
+                  getMethodColor(tab.method)
                 )}
               >
                 {tab.method}
               </span>
               <span
                 className={cn(
-                  'min-w-0 flex-1 truncate text-xs',
+                  'min-w-0 flex-1 truncate text-[13px]',
                   isActive ? 'font-medium text-foreground' : 'text-muted-foreground'
                 )}
               >
@@ -70,7 +69,7 @@ export function RequestTabs() {
                 event.stopPropagation();
                 removeTab(tab.id);
               }}
-              className="mr-1 flex h-6 w-6 shrink-0 items-center justify-center rounded text-muted-foreground/50 transition-colors hover:bg-surface-3 hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+              className="mr-1 flex h-7 w-7 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={`Close ${label}`}
               title="Close tab"
             >

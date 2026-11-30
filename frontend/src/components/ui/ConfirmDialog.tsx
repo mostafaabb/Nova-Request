@@ -35,7 +35,7 @@ export function ConfirmDialog({
         </span>
         <p className="text-[13px] leading-relaxed text-muted-foreground">{description}</p>
       </div>
-      <div className="mt-5 flex justify-end gap-2">
+      <div className="mt-5 flex justify-end gap-2 border-t border-border pt-4">
         <Button variant="ghost" onClick={onClose} disabled={loading}>
           {cancelLabel}
         </Button>

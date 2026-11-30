@@ -112,7 +112,7 @@ export function CollectionFormDialog({ open, onClose, collection }: CollectionFo
           />
         </div>
 
-        <div className="flex justify-end gap-2 pt-1">
+        <div className="flex justify-end gap-2 border-t border-border pt-4">
           <Button variant="ghost" type="button" onClick={onClose} disabled={saving}>
             Cancel
           </Button>

@@ -50,27 +50,27 @@ export function KeyValueEditor({
   return (
     <div className={cn('space-y-3', className)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-2xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
+        <p className="text-xs font-medium text-muted-foreground">
           {rows.length === 0
             ? 'No rows'
             : `${enabledCount} of ${rows.length} ${rows.length === 1 ? 'row' : 'rows'} enabled`}
         </p>
-        <Button variant="ghost" size="xs" onClick={addRow} className="gap-1.5">
+        <Button variant="secondary" size="sm" onClick={addRow} className="gap-1.5">
           <Plus className="h-3.5 w-3.5" aria-hidden />
           {addLabel}
         </Button>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-border bg-surface">
-        <div className="hidden grid-cols-[2rem_minmax(0,1fr)_minmax(0,1.2fr)_2.25rem] items-center gap-2 border-b border-border bg-surface-2/50 px-2.5 py-1.5 text-2xs font-medium uppercase tracking-[0.1em] text-muted-foreground sm:grid">
+      <div className="overflow-hidden rounded-md border border-border bg-surface">
+        <div className="section-bar grid grid-cols-[1.75rem_minmax(0,1fr)_minmax(0,1.2fr)_2rem] items-center gap-1.5 px-2 py-2 text-xs font-semibold text-muted-foreground sm:gap-2 sm:px-2.5">
           <span className="sr-only">Enabled</span>
-          <span>Key</span>
-          <span>Value</span>
+          <span className="pl-2">Key</span>
+          <span className="pl-2">Value</span>
           <span className="sr-only">Actions</span>
         </div>
 
         {rows.length === 0 ? (
-          <div className="px-4 py-8 text-center">
+          <div className="bg-surface-2/40 px-4 py-6 text-center">
             <p className="text-[13px] font-medium text-foreground">{emptyTitle}</p>
             <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
               {emptyDescription}
@@ -120,7 +120,7 @@ export function KeyValueEditor({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-8 w-8 text-muted-foreground/40 transition-colors group-hover:text-muted-foreground hover:!text-destructive focus-visible:text-destructive sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+                  className="h-8 w-8 text-muted-foreground transition-colors hover:!text-destructive focus-visible:text-destructive"
                   onClick={() => removeRow(index)}
                   aria-label={`Remove ${row.key || `row ${index + 1}`}`}
                   title="Remove row"

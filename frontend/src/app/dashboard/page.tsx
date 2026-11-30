@@ -85,17 +85,17 @@ function StatCard({
   loading?: boolean;
 }) {
   return (
-    <div className="surface-panel p-3.5">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-2xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
+    <div className="min-w-0 bg-surface p-3.5 sm:p-4">
+      <div className="flex items-center gap-2">
+        <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+        <span className="truncate text-xs font-medium text-muted-foreground">
           {label}
         </span>
-        <Icon className="h-3.5 w-3.5 text-muted-foreground/70" aria-hidden />
       </div>
-      <p className="mt-3 text-[26px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-foreground">
+      <p className="mt-2.5 font-mono text-2xl font-medium leading-none tracking-tight tabular-nums text-foreground">
         {loading ? <span className="inline-block h-6 w-8 animate-pulse rounded bg-surface-3" /> : value}
       </p>
-      <p className="mt-2 truncate text-2xs text-muted-foreground">{hint}</p>
+      <p className="mt-2 text-xs leading-snug text-muted-foreground">{hint}</p>
     </div>
   );
 }
@@ -232,10 +232,10 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <PageHeader
-        eyebrow={activeWorkspace?.name || 'Workspace'}
-        title="Overview"
+        title="Workspace overview"
+        className="border-b border-border pb-4"
         description={
           activeWorkspace
             ? `Collections, environments, and recent request activity for ${activeWorkspace.name}.`
@@ -256,7 +256,7 @@ export default function DashboardPage() {
       />
 
       {collections.length === 0 && !collectionsLoading ? (
-        <div className="flex flex-col gap-3 rounded-xl border border-primary/25 bg-primary/[0.05] p-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-3 rounded-lg border border-primary/25 border-l-2 border-l-primary bg-accent p-3.5 sm:flex-row sm:items-center sm:p-4">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-primary">
             <Sparkles className="h-4 w-4" aria-hidden />
           </span>
@@ -267,7 +267,7 @@ export default function DashboardPage() {
               saving it.
             </p>
           </div>
-          <div className="flex shrink-0 gap-2">
+          <div className="flex shrink-0 flex-wrap gap-2">
             <Button variant="secondary" size="sm" onClick={() => setImportDialogOpen(true)}>
               <Upload className="h-3.5 w-3.5" aria-hidden />
               Import
@@ -280,7 +280,7 @@ export default function DashboardPage() {
         </div>
       ) : null}
 
-      <div className="grid grid-cols-2 gap-2.5 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-4">
         <StatCard
           label="Collections"
           value={collectionsLoading && collections.length === 0 ? '—' : collections.length}
@@ -313,84 +313,85 @@ export default function DashboardPage() {
         />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-        <div className="space-y-4">
-          <section className="surface-panel overflow-hidden">
-            <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-3">
-              <div>
-                <h2 className="text-[13px] font-semibold text-foreground">Quick request</h2>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  Send a one-off request with the active environment.
-                </p>
-              </div>
-              <Link
-                href="/dashboard/request"
-                className="inline-flex shrink-0 items-center gap-1 rounded text-2xs font-medium text-primary transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+      <section className="surface-panel overflow-hidden">
+        <div className="section-bar flex items-start justify-between gap-3 px-4 py-2.5">
+          <div>
+            <h2 className="section-title">
+              <Send aria-hidden />
+              Quick request
+            </h2>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              Send a one-off request with the active environment.
+            </p>
+          </div>
+          <Link
+            href="/dashboard/request"
+            className="inline-flex shrink-0 items-center gap-1 rounded text-xs font-medium text-primary transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            Full builder
+            <ArrowUpRight className="h-3 w-3" aria-hidden />
+          </Link>
+        </div>
+        <form onSubmit={handleQuickSend} className="p-2.5 sm:p-3">
+          <div className="flex items-center gap-2">
+            <div className="request-address">
+              <Select
+                value={quickMethod}
+                onChange={(event) => setQuickMethod(event.target.value as HttpMethod)}
+                wrapperClassName={cn(
+                  'w-[5.75rem] border-r border-border',
+                  getMethodColor(quickMethod)
+                )}
+                className="h-9 rounded-r-none border-0 bg-transparent pl-2.5 font-mono text-xs font-bold focus:bg-accent focus:ring-0 focus-visible:outline focus-visible:-outline-offset-2"
+                aria-label="Quick request method"
               >
-                Full builder
-                <ArrowUpRight className="h-3 w-3" aria-hidden />
-              </Link>
+                {METHODS.map((method) => (
+                  <option key={method} value={method}>
+                    {method}
+                  </option>
+                ))}
+              </Select>
+              <Input
+                value={quickUrl}
+                onChange={(event) => {
+                  setQuickUrl(event.target.value);
+                  if (quickError) setQuickError('');
+                }}
+                placeholder="https://api.example.com/v1/health"
+                className="h-9 min-w-0 rounded-l-none border-0 bg-transparent px-2.5 font-mono text-[13px] focus:bg-transparent focus:ring-0"
+                aria-label="Quick request URL"
+                aria-invalid={Boolean(quickError)}
+                spellCheck={false}
+                autoComplete="off"
+              />
             </div>
-            <form onSubmit={handleQuickSend} className="p-3 sm:p-4">
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <Select
-                  value={quickMethod}
-                  onChange={(event) => setQuickMethod(event.target.value as HttpMethod)}
-                  className={cn(
-                    'h-9 w-[5.75rem] shrink-0 bg-surface-2/60 font-mono text-xs font-semibold sm:w-24',
-                    getMethodColor(quickMethod)
-                  )}
-                  aria-label="Quick request method"
-                >
-                  {METHODS.map((method) => (
-                    <option key={method} value={method}>
-                      {method}
-                    </option>
-                  ))}
-                </Select>
-                <Input
-                  value={quickUrl}
-                  onChange={(event) => {
-                    setQuickUrl(event.target.value);
-                    if (quickError) setQuickError('');
-                  }}
-                  placeholder="https://api.example.com/v1/health"
-                  className="h-9 min-w-0 flex-1 bg-surface-2/60 font-mono text-xs focus:bg-surface"
-                  aria-label="Quick request URL"
-                  aria-invalid={Boolean(quickError)}
-                  spellCheck={false}
-                  autoComplete="off"
-                />
-                <Button variant="primary" type="submit" className="h-9 shrink-0 px-2.5 sm:px-4">
-                  <Send className="h-4 w-4" aria-hidden />
-                  <span className="hidden sm:inline">Send</span>
-                  <span className="sr-only sm:hidden">Send request</span>
-                </Button>
-              </div>
-              {quickError ? (
-                <p className="mt-2 text-xs font-medium text-destructive" role="alert">
-                  {quickError}
-                </p>
-              ) : (
-                <p className="mt-2 text-2xs leading-relaxed text-muted-foreground">
-                  Opens in the request builder and records the result in history.{' '}
-                  {activeEnvironment ? (
-                    <>
-                      Using <span className="text-foreground">{activeEnvironment.name}</span>.
-                    </>
-                  ) : (
-                    <>Global variables still apply.</>
-                  )}{' '}
-                  Use <code className="font-mono text-foreground">{'{{variable}}'}</code> tokens.
-                </p>
-              )}
-            </form>
-          </section>
+            <Button variant="primary" type="submit" className="h-[38px] min-w-[38px] shrink-0 px-2.5 sm:px-4">
+              <Send className="h-4 w-4" aria-hidden />
+              <span className="hidden sm:inline">Send</span>
+              <span className="sr-only sm:hidden">Send request</span>
+            </Button>
+          </div>
+          {quickError ? (
+            <p className="mt-2 text-xs font-medium text-destructive" role="alert">
+              {quickError}
+            </p>
+          ) : (
+            <p className="mt-2 text-2xs leading-relaxed text-muted-foreground">
+              Requests are saved to history. Use <code className="font-mono text-foreground">{'{{variable}}'}</code> for environment variables.
+            </p>
+          )}
+        </form>
+      </section>
 
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+        <div className="min-w-0 space-y-4">
           <section className="surface-panel overflow-hidden">
-            <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
+            <div className="section-bar flex items-center justify-between gap-3 px-4 py-3">
               <div>
-                <h2 className="text-[13px] font-semibold text-foreground">Recent requests</h2>
+                <h2 className="section-title">
+                  <History aria-hidden />
+                  Recent requests
+                </h2>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   Reopen a request from your history.
                 </p>
@@ -488,11 +489,14 @@ export default function DashboardPage() {
           </section>
         </div>
 
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <section className="surface-panel overflow-hidden">
-            <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
+            <div className="section-bar flex items-center justify-between gap-2 px-4 py-3">
               <div>
-                <h2 className="text-[13px] font-semibold text-foreground">Collections</h2>
+                <h2 className="section-title">
+                  <FolderKanban aria-hidden />
+                  Collections
+                </h2>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   {collections.length === 0
                     ? 'Organize saved requests.'
@@ -619,9 +623,12 @@ export default function DashboardPage() {
           </section>
 
           <section className="surface-panel overflow-hidden">
-            <div className="flex items-start justify-between gap-2 border-b border-border px-4 py-3">
+            <div className="section-bar flex items-start justify-between gap-2 px-4 py-3">
               <div>
-                <h2 className="text-[13px] font-semibold text-foreground">Environments</h2>
+                <h2 className="section-title">
+                  <Globe2 aria-hidden />
+                  Environments
+                </h2>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   Pick the variables used by new sends.
                 </p>
@@ -707,7 +714,7 @@ export default function DashboardPage() {
           </section>
 
           {activeWorkspace ? (
-            <div className="rounded-xl border border-border bg-surface-2/25 px-4 py-3">
+            <div className="rounded-lg border border-border bg-surface px-4 py-3">
               <p className="text-2xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
                 Workspace
               </p>

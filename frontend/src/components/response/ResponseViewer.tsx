@@ -30,6 +30,9 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/Tabs';
 import { Button } from '@/components/ui/Button';
 import { JsonViewer } from './JsonViewer';
 
+const responseTabClass =
+  'h-10 shrink-0 rounded-none border-0 border-b-2 border-transparent px-2.5 hover:bg-surface-2 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary sm:px-3';
+
 interface TestResult {
   name?: string;
   path?: string;
@@ -114,7 +117,7 @@ export function ResponseViewer() {
 
   if (activeTab.isLoading) {
     return (
-      <div className="flex h-full flex-col bg-background" role="status" aria-live="polite">
+      <div className="flex h-full min-h-0 flex-col overflow-y-auto bg-surface" role="status" aria-live="polite">
         <div className="flex shrink-0 items-center gap-3 border-b border-border bg-surface px-4 py-3">
           <Loader2 className="h-4 w-4 animate-spin text-primary" aria-hidden />
           <div className="min-w-0">
@@ -124,13 +127,13 @@ export function ResponseViewer() {
             </p>
           </div>
         </div>
-        <div className="space-y-2 p-4">
+        <div className="mx-4 mt-4 space-y-2.5 rounded-md border border-border bg-[hsl(var(--code-bg))] p-4">
           <div className="h-9 w-40 animate-pulse rounded-md bg-surface-2" />
           <div className="h-3 w-2/3 animate-pulse rounded bg-surface-2" />
           <div className="h-3 w-1/2 animate-pulse rounded bg-surface-2" />
           <div className="h-40 animate-pulse rounded-lg border border-border bg-surface-2/40" />
         </div>
-        <p className="px-4 text-2xs text-muted-foreground">
+        <p className="p-4 text-2xs text-muted-foreground">
           Waiting for the proxy to return a status, headers, and body.
         </p>
       </div>
@@ -139,29 +142,31 @@ export function ResponseViewer() {
 
   if (!response) {
     return (
-      <div className="flex h-full flex-col items-center justify-center bg-background px-5 py-10 text-center">
-        <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-muted-foreground">
-          <Server className="h-5 w-5" aria-hidden />
-        </span>
-        <p className="text-[13px] font-semibold text-foreground">No response yet</p>
-        <p className="mt-1 max-w-xs text-xs leading-relaxed text-muted-foreground">
-          Send this request to inspect the status, headers, body, and any test results.
-        </p>
-        <Button
-          variant="secondary"
-          size="sm"
-          className="mt-4"
-          onClick={() => sendRequest(activeTab.endpointId)}
-          disabled={!activeTab.url.trim()}
-        >
-          <Send className="h-3.5 w-3.5" aria-hidden />
-          Send request
-        </Button>
-        <p className="mt-3 text-2xs text-muted-foreground">
-          You can also press <kbd className="kbd h-4 min-w-4 px-1 text-[9px]">Ctrl</kbd>{' '}
-          <span aria-hidden>+</span>{' '}
-          <kbd className="kbd h-4 min-w-4 px-1 text-[9px]">Enter</kbd>
-        </p>
+      <div className="response-empty grid h-full min-h-0 items-center overflow-y-auto px-4 py-6">
+        <div className="response-empty-content">
+          <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-primary/20 bg-accent text-accent-foreground">
+            <Server className="h-5 w-5" aria-hidden />
+          </span>
+          <p className="text-sm font-semibold text-foreground">No response yet</p>
+          <p className="mt-1 max-w-[27ch] text-[13px] leading-relaxed text-muted-foreground">
+            Send this request to inspect the status, headers, body, and any test results.
+          </p>
+          <Button
+            variant="secondary"
+            size="sm"
+            className="mt-4"
+            onClick={() => sendRequest(activeTab.endpointId)}
+            disabled={!activeTab.url.trim()}
+          >
+            <Send className="h-3.5 w-3.5" aria-hidden />
+            Send request
+          </Button>
+          <p className="mt-3 text-2xs text-muted-foreground">
+            You can also press <kbd className="kbd h-4 min-w-4 px-1 text-[9px]">Ctrl</kbd>{' '}
+            <span aria-hidden>+</span>{' '}
+            <kbd className="kbd h-4 min-w-4 px-1 text-[9px]">Enter</kbd>
+          </p>
+        </div>
       </div>
     );
   }
@@ -265,9 +270,9 @@ export function ResponseViewer() {
   );
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-background">
+    <div className="flex h-full min-h-0 flex-col bg-surface">
       <div className="shrink-0 border-b border-border bg-surface">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-3 py-2.5 sm:px-4">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2.5 sm:px-4">
           <span
             className={cn(
               'inline-flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-xs font-semibold',
@@ -378,17 +383,17 @@ export function ResponseViewer() {
       </div>
 
       <Tabs defaultValue="body" className="flex min-h-0 flex-1 flex-col overflow-hidden">
-        <div className="shrink-0 border-b border-border bg-background px-2">
-          <TabsList className="flex h-10 w-full items-stretch justify-start gap-0 overflow-x-auto rounded-none border-0 bg-transparent p-0 no-scrollbar">
+        <div className="section-bar shrink-0 px-2">
+          <TabsList className="scrollbar-thin flex h-auto min-h-10 w-full items-stretch justify-start gap-0 overflow-x-auto rounded-none border-0 bg-transparent p-0">
             <TabsTrigger
               value="body"
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-none border-0 border-b-2 border-transparent bg-transparent px-2.5 text-xs font-medium text-muted-foreground shadow-none hover:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none sm:px-3"
+              className={responseTabClass}
             >
               Body
             </TabsTrigger>
             <TabsTrigger
               value="headers"
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-none border-0 border-b-2 border-transparent bg-transparent px-2.5 text-xs font-medium text-muted-foreground shadow-none hover:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none sm:px-3"
+              className={responseTabClass}
             >
               Headers
               {headerEntries.length > 0 ? (
@@ -400,7 +405,7 @@ export function ResponseViewer() {
             {testTotal > 0 ? (
               <TabsTrigger
                 value="tests"
-                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-none border-0 border-b-2 border-transparent bg-transparent px-2.5 text-xs font-medium text-muted-foreground shadow-none hover:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none sm:px-3"
+                className={responseTabClass}
               >
                 Tests
                 <span
@@ -417,14 +422,14 @@ export function ResponseViewer() {
             ) : null}
             <TabsTrigger
               value="raw"
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-none border-0 border-b-2 border-transparent bg-transparent px-2.5 text-xs font-medium text-muted-foreground shadow-none hover:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none sm:px-3"
+              className={responseTabClass}
             >
               Raw
             </TabsTrigger>
           </TabsList>
         </div>
 
-        <div className="relative min-h-0 flex-1 bg-background">
+        <div className="relative min-h-0 flex-1 bg-surface">
           <TabsContent
             value="body"
             className="m-0 mt-0 absolute inset-0 overflow-y-auto p-3 focus-visible:outline-none sm:p-4"
@@ -454,14 +459,14 @@ export function ResponseViewer() {
             className="m-0 mt-0 absolute inset-0 overflow-y-auto p-3 focus-visible:outline-none sm:p-4"
           >
             {headerEntries.length > 0 ? (
-              <div className="space-y-1.5">
+              <div className="divide-y divide-border overflow-hidden rounded-md border border-border bg-surface">
                 {headerEntries.map(([key, value]) => (
                   <div
                     key={key}
-                    className="group rounded-lg border border-border bg-surface px-2.5 py-2 transition-colors hover:border-border-strong"
+                    className="group px-3 py-2 transition-colors hover:bg-surface-2"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="min-w-0 break-all font-mono text-2xs font-medium text-primary">
+                      <span className="min-w-0 break-all font-mono text-xs font-semibold text-primary">
                         {key}
                       </span>
                       <Button

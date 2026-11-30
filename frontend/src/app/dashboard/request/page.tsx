@@ -34,16 +34,24 @@ export default function RequestPage() {
           minSize={32}
           maxSize={68}
           storageKey="nova-request-response-width"
-          handleClassName="border-x border-border bg-surface-2/30 hover:bg-primary/10"
+          handleClassName="border-x border-border bg-sidebar hover:bg-accent"
           first={
-            <div className="h-full min-h-0 border-r border-border/0">
+            <div className="h-full min-h-0">
               <RequestBuilder />
             </div>
           }
           second={
-            <div className="h-full min-h-0">
-              <ResponseViewer />
-            </div>
+            <section className="flex h-full min-h-0 flex-col" aria-label="Response">
+              <div className="section-bar flex h-10 shrink-0 items-center px-4">
+                <h2 className="section-title">
+                  <Server aria-hidden />
+                  Response
+                </h2>
+              </div>
+              <div className="min-h-0 flex-1">
+                <ResponseViewer />
+              </div>
+            </section>
           }
         />
       </div>
@@ -52,9 +60,9 @@ export default function RequestPage() {
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-background">
-      <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-border bg-surface px-2 py-1.5">
+      <div className="section-bar flex shrink-0 flex-wrap items-center gap-2 px-2.5 py-1.5">
         <div
-          className="inline-flex rounded-lg border border-border bg-surface-2/50 p-0.5"
+          className="inline-flex rounded-md border border-border bg-surface p-0.5"
           role="group"
           aria-label="Switch between request and response"
         >
@@ -65,7 +73,7 @@ export default function RequestPage() {
             className={cn(
               'inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-2xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
               pane === 'request'
-                ? 'bg-surface text-foreground shadow-sm'
+                ? 'bg-accent text-accent-foreground'
                 : 'text-muted-foreground hover:text-foreground'
             )}
           >
@@ -79,7 +87,7 @@ export default function RequestPage() {
             className={cn(
               'inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-2xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
               pane === 'response'
-                ? 'bg-surface text-foreground shadow-sm'
+                ? 'bg-accent text-accent-foreground'
                 : 'text-muted-foreground hover:text-foreground'
             )}
           >

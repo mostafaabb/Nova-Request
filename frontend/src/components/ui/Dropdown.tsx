@@ -11,7 +11,7 @@ export const DropdownSub = DropdownPrimitive.Sub;
 export const DropdownRadioGroup = DropdownPrimitive.RadioGroup;
 
 const contentClasses =
-  'z-[210] min-w-[11rem] overflow-hidden rounded-lg border border-border bg-surface p-1 shadow-popover animate-slide-down';
+  'z-[210] min-w-[11rem] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto rounded-lg border border-border-strong bg-surface p-1 shadow-popover animate-fade-in';
 
 export function DropdownContent({
   className,
@@ -55,9 +55,9 @@ export function DropdownItem({
   return (
     <DropdownPrimitive.Item
       className={cn(
-        'relative flex min-h-8 cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium outline-none',
+        'relative flex min-h-8 cursor-pointer select-none items-center gap-2 rounded-md px-2.5 py-1.5 text-[13px] font-medium outline-none',
         'text-foreground transition-colors',
-        'data-[highlighted]:bg-surface-2 data-[disabled]:pointer-events-none data-[disabled]:opacity-45',
+        'data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-45',
         destructive &&
           'text-destructive data-[highlighted]:bg-destructive/10 data-[highlighted]:text-destructive',
         className
@@ -75,7 +75,7 @@ export function DropdownSubTrigger({
   return (
     <DropdownPrimitive.SubTrigger
       className={cn(
-        'flex min-h-8 cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium text-foreground outline-none transition-colors data-[highlighted]:bg-surface-2 data-[state=open]:bg-surface-2',
+        'flex min-h-8 cursor-pointer select-none items-center gap-2 rounded-md px-2.5 py-1.5 text-[13px] font-medium text-foreground outline-none transition-colors data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[state=open]:bg-surface-2',
         className
       )}
       {...props}
@@ -94,7 +94,7 @@ export function DropdownRadioItem({
   return (
     <DropdownPrimitive.RadioItem
       className={cn(
-        'relative flex min-h-8 cursor-pointer select-none items-center gap-2 rounded-md py-1.5 pl-8 pr-2 text-xs font-medium text-foreground outline-none transition-colors data-[highlighted]:bg-surface-2',
+        'relative flex min-h-8 cursor-pointer select-none items-center gap-2 rounded-md py-1.5 pl-8 pr-2.5 text-[13px] font-medium text-foreground outline-none transition-colors data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground',
         className
       )}
       {...props}

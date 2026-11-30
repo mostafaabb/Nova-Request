@@ -232,7 +232,7 @@ export function TestsTab({ tests = [], onChange, testResults }: TestsTabProps) {
       ) : null}
 
       {showComposer ? (
-        <div className="rounded-lg border border-primary/25 bg-primary/[0.04] p-3">
+        <div className="rounded-md border border-primary/25 border-l-2 border-l-primary bg-accent/60 p-3">
           <div className="grid gap-2 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)]">
             <div>
               <label htmlFor="new-test-path" className="field-label text-2xs">

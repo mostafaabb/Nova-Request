@@ -80,11 +80,11 @@ export function ResizableSplit({
         tabIndex={0}
         onPointerDown={handlePointerDown}
         className={cn(
-          'group relative w-2 shrink-0 cursor-col-resize touch-none outline-none transition-colors hover:bg-primary/10 focus-visible:bg-primary/10',
+          'group relative w-2 shrink-0 cursor-col-resize touch-none transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
           handleClassName
         )}
       >
-        <div className="absolute left-1/2 top-1/2 h-12 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-border transition-colors group-hover:bg-primary group-focus-visible:bg-primary" />
+        <div className="absolute left-1/2 top-1/2 h-9 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-border-strong transition-colors group-hover:bg-primary group-focus-visible:bg-primary" />
       </div>
       <div className={cn('h-full min-w-0 flex-1 overflow-hidden', secondClassName)}>
         {second}

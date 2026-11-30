@@ -12,7 +12,7 @@ export function TabsList({
   return (
     <TabsPrimitive.List
       className={cn(
-        'inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-border bg-surface-2/70 p-1 text-muted-foreground',
+        'inline-flex h-9 items-center justify-center gap-1 rounded-md border border-border bg-surface-2 p-0.5 text-muted-foreground',
         className
       )}
       {...props}
@@ -30,8 +30,8 @@ export function TabsTrigger({
         'inline-flex h-7 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-xs font-medium text-muted-foreground',
         'transition-[background-color,color,box-shadow] duration-150',
         'hover:text-foreground',
-        'data-[state=active]:bg-surface data-[state=active]:text-foreground data-[state=active]:shadow-sm',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
+        'data-[state=active]:bg-accent data-[state=active]:text-accent-foreground',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
         'disabled:pointer-events-none disabled:opacity-50',
         className
       )}
@@ -46,7 +46,10 @@ export function TabsContent({
 }: React.ComponentPropsWithoutRef<typeof TabsPrimitive.Content>) {
   return (
     <TabsPrimitive.Content
-      className={cn('mt-3 focus-visible:outline-none', className)}
+      className={cn(
+        'mt-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+        className
+      )}
       {...props}
     />
   );

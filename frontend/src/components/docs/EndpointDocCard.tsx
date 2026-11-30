@@ -112,9 +112,9 @@ export function EndpointDocCard({
   return (
     <article
       id={`endpoint-${endpoint.id}`}
-      className="scroll-mt-24 overflow-hidden rounded-xl border border-border bg-surface shadow-panel"
+      className="surface-panel scroll-mt-20 overflow-hidden"
     >
-      <header className="border-b border-border px-4 py-3.5">
+      <header className="section-bar px-4 py-3.5 sm:px-5">
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={cn(
@@ -124,7 +124,7 @@ export function EndpointDocCard({
           >
             {endpoint.method}
           </span>
-          <h3 className="min-w-0 flex-1 truncate text-[13px] font-semibold text-foreground">
+          <h3 className="min-w-0 flex-1 break-words text-[15px] font-semibold text-foreground">
             {endpoint.name}
           </h3>
           {endpoint.tags?.length ? (
@@ -142,7 +142,7 @@ export function EndpointDocCard({
         ) : null}
       </header>
 
-      <div className="space-y-4 p-4">
+      <div className="space-y-5 p-4 sm:p-5">
         <section aria-label="Request URL">
           <SectionTitle>Request URL</SectionTitle>
           <div className="mt-1.5 flex items-start gap-1 rounded-lg border border-border bg-[hsl(var(--code-bg))] py-1.5 pl-3 pr-1">
@@ -162,7 +162,7 @@ export function EndpointDocCard({
                   {queryParams.map((param, index) => (
                     <div
                       key={`${param.key}-${index}`}
-                      className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] border-b border-border/60 px-2.5 py-1.5 last:border-b-0"
+                      className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-2 border-b border-border px-2.5 py-2 last:border-b-0 odd:bg-surface-2/60"
                     >
                       <span className="break-all font-mono text-2xs text-primary">{param.key}</span>
                       <span className="break-all font-mono text-2xs text-muted-foreground">
@@ -183,7 +183,7 @@ export function EndpointDocCard({
                     return (
                       <div
                         key={`${header.key}-${index}`}
-                        className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] border-b border-border/60 px-2.5 py-1.5 last:border-b-0"
+                        className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-2 border-b border-border px-2.5 py-2 last:border-b-0 odd:bg-surface-2/60"
                       >
                         <span className="break-all font-mono text-2xs text-primary">{header.key}</span>
                         {isSensitive ? (
@@ -318,7 +318,7 @@ export function EndpointDocNav({
           onChange={(event) => onQueryChange(event.target.value)}
           placeholder="Filter endpoints"
           aria-label="Filter endpoints"
-          className="h-8 w-full rounded-lg border border-border bg-surface-2/50 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-primary/60 focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/15"
+          className="h-9 w-full rounded-md border border-input bg-surface-2 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/25"
         />
       </div>
 
@@ -328,7 +328,7 @@ export function EndpointDocNav({
             key={endpoint.id}
             href={`#endpoint-${endpoint.id}`}
             className={cn(
-              'flex items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors',
+              'flex min-h-8 items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
               activeId === endpoint.id
                 ? 'bg-accent text-accent-foreground'
                 : 'text-muted-foreground hover:bg-surface-2 hover:text-foreground'

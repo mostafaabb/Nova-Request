@@ -55,7 +55,7 @@ export function ScriptEditor({ value, onChange, scriptType }: ScriptEditorProps)
 
   return (
     <div className="flex min-h-[18rem] flex-1 flex-col overflow-hidden rounded-lg border border-border bg-[hsl(var(--code-bg))]">
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-2">
+      <div className="section-bar flex shrink-0 flex-wrap items-center justify-between gap-2 px-3 py-2">
         <div className="flex items-center gap-2">
           <Code2 className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />
           <span className="text-xs font-medium text-foreground">
@@ -77,7 +77,7 @@ export function ScriptEditor({ value, onChange, scriptType }: ScriptEditorProps)
         onChange={handleChange}
         placeholder={`// ${scriptType === 'pre' ? 'Pre-request' : 'Post-response'} JavaScript`}
         aria-label={`${scriptType === 'pre' ? 'Pre-request' : 'Post-response'} script`}
-        className="min-h-[14rem] flex-1 resize-y bg-transparent p-3 font-mono text-xs leading-6 text-foreground outline-none placeholder:text-muted-foreground/45 focus-visible:ring-0"
+        className="min-h-[14rem] flex-1 resize-y bg-transparent p-3 font-mono text-[13px] leading-6 text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         spellCheck="false"
       />
 

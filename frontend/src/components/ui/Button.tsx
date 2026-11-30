@@ -35,12 +35,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || loading}
         className={cn(
-          'inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg text-[13px] font-medium',
-          'transition-[background-color,border-color,color,box-shadow,transform] duration-150',
+          'inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-md text-[13px] font-semibold',
+          'transition-[background-color,border-color,color,box-shadow,transform] duration-100',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/65 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
           'disabled:pointer-events-none disabled:opacity-50',
           {
-            'bg-primary text-primary-foreground shadow-sm hover:bg-primary-hover active:translate-y-px':
+            'bg-primary text-primary-foreground hover:bg-primary-hover active:translate-y-px':
               variant === 'default' || variant === 'primary',
             'border border-border bg-surface-2 text-foreground hover:border-border-strong hover:bg-surface-3 active:translate-y-px':
               variant === 'secondary',
@@ -48,12 +48,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
               variant === 'outline',
             'text-muted-foreground hover:bg-surface-2 hover:text-foreground active:translate-y-px':
               variant === 'ghost',
-            'border border-destructive/25 bg-destructive/10 text-destructive hover:bg-destructive/15 active:translate-y-px':
+            'border border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/20 active:translate-y-px':
               variant === 'destructive',
           },
           {
             'h-7 px-2 text-xs': size === 'xs',
-            'h-8 px-2.5 text-xs': size === 'sm',
+            'h-8 px-3 text-xs': size === 'sm',
             'h-9 px-3.5': size === 'md',
             'h-10 px-4 text-sm': size === 'lg',
             'h-9 w-9 p-0': size === 'icon',

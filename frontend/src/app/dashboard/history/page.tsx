@@ -234,6 +234,7 @@ export default function HistoryPage() {
       <PageHeader
         eyebrow="Activity"
         title="Request history"
+        className="border-b border-border pb-5"
         description="Every request you send through the proxy is recorded here, including status, timing, headers, and response bodies."
         actions={
           <>
@@ -251,7 +252,7 @@ export default function HistoryPage() {
         }
       />
 
-      <div className="surface-panel p-3 sm:p-4">
+      <div className="surface-panel border-t-2 border-t-primary/65 p-3 sm:p-4">
         <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
           <div className="relative min-w-0 flex-1">
             <Search
@@ -285,7 +286,7 @@ export default function HistoryPage() {
             <Select
               value={methodFilter}
               onChange={(event) => setMethodFilter(event.target.value as 'ALL' | HttpMethod)}
-              className="h-9 w-[8.5rem] text-xs"
+              className="h-9 min-w-[7.5rem] text-xs sm:min-w-[8.5rem]"
               aria-label="Filter by method"
             >
               <option value="ALL">All methods</option>
@@ -300,7 +301,7 @@ export default function HistoryPage() {
             <Select
               value={statusFilter}
               onChange={(event) => setStatusFilter(event.target.value as StatusFilter)}
-              className="h-9 w-[9.5rem] text-xs"
+              className="h-9 min-w-[7.5rem] text-xs sm:min-w-[9.5rem]"
               aria-label="Filter by response status"
             >
               {STATUS_FILTERS.map((filter) => (
@@ -404,11 +405,11 @@ export default function HistoryPage() {
       ) : (
         <div className="space-y-5">
           {groups.map(([label, groupEntries]) => (
-            <section key={label} aria-label={label}>
-              <h2 className="mb-2 px-1 text-2xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+            <section key={label} aria-label={label} className="surface-panel overflow-hidden">
+              <h2 className="section-bar px-3 py-2.5 text-xs font-semibold text-muted-foreground">
                 {label}
               </h2>
-              <div className="overflow-hidden rounded-xl border border-border bg-surface">
+              <div className="overflow-hidden bg-surface">
                 <div className="divide-y divide-border/70">
                   {groupEntries.map((entry) => {
                     const expanded = expandedId === entry.id;
@@ -416,8 +417,8 @@ export default function HistoryPage() {
                     const responseHeaders = parseHeaderRecord(entry.responseHeaders);
 
                     return (
-                      <div key={entry.id} className={cn('transition-colors', expanded && 'bg-surface-2/20')}>
-                        <div className="flex items-center gap-2 px-2.5 py-2.5 sm:gap-3 sm:px-3">
+                      <div key={entry.id} className={cn('transition-colors', expanded ? 'bg-accent/50' : 'hover:bg-surface-2')}>
+                        <div className="flex items-center gap-2 px-2.5 py-3 sm:gap-3 sm:px-3">
                           <span
                             className={cn(
                               'w-11 shrink-0 font-mono text-3xs font-bold tracking-tight',
@@ -435,7 +436,7 @@ export default function HistoryPage() {
                             className="flex min-w-0 flex-1 items-center gap-2 rounded text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                           >
                             <span className="min-w-0 flex-1">
-                              <span className="block truncate text-xs font-medium text-foreground">
+                              <span className="block truncate text-[13px] font-medium text-foreground">
                                 {entry.endpoint?.name || getRequestLabel(entry.url)}
                               </span>
                               <span className="mt-0.5 block truncate font-mono text-2xs text-muted-foreground">

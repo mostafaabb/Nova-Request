@@ -227,11 +227,11 @@ export function SidebarCollections({
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex shrink-0 items-center justify-between px-3 pb-1 pt-3">
         <div className="flex items-center gap-2">
-          <span className="text-2xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+          <span className="text-xs font-semibold text-foreground">
             Collections
           </span>
           {collections.length > 0 ? (
-            <span className="text-3xs text-muted-foreground/70">{totalEndpoints}</span>
+            <span className="text-3xs text-muted-foreground">{collections.length}</span>
           ) : null}
         </div>
         <div className="flex items-center">
@@ -271,7 +271,7 @@ export function SidebarCollections({
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Filter collections"
-            className="h-8 bg-surface-2/40 pl-8 pr-7 text-xs"
+            className="h-8 bg-surface pl-8 pr-7 text-xs"
             aria-label="Filter collections"
           />
           {search ? (
@@ -287,7 +287,7 @@ export function SidebarCollections({
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3">
+      <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3 scrollbar-thin">
         {initialLoading && isLoading ? (
           <div className="space-y-1.5 px-1 pt-1" aria-label="Loading collections">
             {[0, 1, 2].map((item) => (
@@ -308,7 +308,7 @@ export function SidebarCollections({
             </Button>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="mx-1 mt-2 rounded-lg border border-dashed border-border px-3 py-6 text-center">
+          <div className="mx-1 mt-2 rounded-md border border-dashed border-border bg-surface-2/55 px-3 py-5 text-center">
             <p className="text-xs font-medium text-foreground">
               {search ? 'No matches' : 'No collections yet'}
             </p>
@@ -355,7 +355,7 @@ export function SidebarCollections({
                   <div
                     className={cn(
                       'group flex items-center gap-1 rounded-md pr-1 transition-colors',
-                      isActive ? 'bg-accent/70' : 'hover:bg-surface-2'
+                      isActive ? 'bg-accent' : 'hover:bg-surface-2'
                     )}
                   >
                     <button
@@ -374,22 +374,22 @@ export function SidebarCollections({
                     <button
                       type="button"
                       onClick={() => toggleCollection(collection)}
-                      className="flex min-h-8 min-w-0 flex-1 items-center gap-2 py-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+                      className="flex min-h-7 min-w-0 flex-1 items-center gap-2 py-0.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                     >
                       {isExpanded ? (
-                        <FolderOpen className="h-3.5 w-3.5 shrink-0 text-primary/80" aria-hidden />
+                        <FolderOpen className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
                       ) : (
                         <Folder className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
                       )}
                       <span
                         className={cn(
-                          'min-w-0 flex-1 truncate text-xs',
+                          'min-w-0 flex-1 truncate text-[13px]',
                           isActive ? 'font-medium text-foreground' : 'font-medium'
                         )}
                       >
                         {collection.name}
                       </span>
-                      <span className="shrink-0 text-3xs tabular-nums text-muted-foreground/70">
+                      <span className="shrink-0 text-3xs tabular-nums text-muted-foreground">
                         {endpointCount}
                       </span>
                     </button>
@@ -398,7 +398,7 @@ export function SidebarCollections({
                       <DropdownTrigger asChild>
                         <button
                           type="button"
-                          className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-muted-foreground opacity-60 transition-opacity hover:bg-surface-3 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 md:opacity-0 md:group-hover:opacity-100"
+                          className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                           aria-label={`Actions for ${collection.name}`}
                         >
                           <MoreHorizontal className="h-3.5 w-3.5" aria-hidden />
@@ -481,7 +481,7 @@ export function SidebarCollections({
                               <button
                                 type="button"
                                 onClick={() => handleSelectEndpoint(endpoint)}
-                                className="flex min-h-8 min-w-0 flex-1 items-center gap-2 py-1 pl-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+                                className="flex min-h-7 min-w-0 flex-1 items-center gap-2 py-0.5 pl-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                               >
                                 <span
                                   className={cn(
@@ -497,7 +497,7 @@ export function SidebarCollections({
                                 <DropdownTrigger asChild>
                                   <button
                                     type="button"
-                                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-muted-foreground opacity-60 transition-opacity hover:bg-surface-3 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 md:opacity-0 md:group-hover:opacity-100"
+                                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                                     aria-label={`Actions for ${endpoint.name}`}
                                   >
                                     <MoreHorizontal className="h-3 w-3" aria-hidden />

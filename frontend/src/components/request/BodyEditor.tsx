@@ -39,7 +39,7 @@ export function BodyEditor() {
 
   if (!methodAllowsBody) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface-2/25 px-6 py-12 text-center">
+      <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-border bg-surface-2/65 px-6 py-12 text-center">
         <span className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground">
           <Info className="h-4 w-4" aria-hidden />
         </span>
@@ -109,7 +109,7 @@ export function BodyEditor() {
           <ParamsEditor variant="form" />
         </div>
       ) : bodyType === 'none' ? (
-        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface-2/25 px-6 py-10 text-center">
+        <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-border bg-surface-2/65 px-6 py-10 text-center">
           <p className="text-[13px] font-semibold text-foreground">This request has no body</p>
           <p className="mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
             Choose JSON, raw, or a form body type to send data with this request.
@@ -117,7 +117,7 @@ export function BodyEditor() {
         </div>
       ) : (
         <div className="overflow-hidden rounded-lg border border-border bg-[hsl(var(--code-bg))]">
-          <div className="flex min-h-8 items-center justify-between gap-3 border-b border-border px-3 py-1">
+          <div className="section-bar flex min-h-8 flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-1.5">
             <span className="font-mono text-2xs uppercase tracking-wide text-muted-foreground">
               {bodyType === 'json' ? 'application/json' : 'text/plain'}
             </span>
@@ -147,7 +147,7 @@ export function BodyEditor() {
             }
             spellCheck={false}
             aria-label="Request body"
-            className="min-h-[18rem] w-full resize-y bg-transparent p-3 font-mono text-xs leading-6 text-foreground outline-none placeholder:text-muted-foreground/50 focus-visible:ring-0"
+            className="block min-h-[18rem] w-full resize-y bg-transparent p-3 font-mono text-[13px] leading-6 text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
           />
         </div>
       )}

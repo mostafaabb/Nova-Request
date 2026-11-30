@@ -122,8 +122,8 @@ export function EnvironmentManagerDialog({
         bodyClassName="p-0"
       >
         <div className="flex h-[min(72dvh,560px)] flex-col sm:flex-row">
-          <aside className="flex shrink-0 flex-col border-b border-border bg-surface-2/30 sm:w-56 sm:border-b-0 sm:border-r">
-            <div className="hidden px-4 pb-2 pt-4 text-2xs font-medium uppercase tracking-[0.14em] text-muted-foreground sm:block">
+          <aside className="flex shrink-0 flex-col border-b border-border bg-sidebar sm:w-52 sm:border-b-0 sm:border-r">
+            <div className="hidden px-4 pb-2 pt-4 text-xs font-semibold text-muted-foreground sm:block">
               Environments
             </div>
             <div className="flex gap-1 overflow-x-auto p-2 sm:block sm:flex-1 sm:space-y-0.5 sm:overflow-y-auto sm:px-2 sm:py-1">
@@ -137,7 +137,7 @@ export function EnvironmentManagerDialog({
                     type="button"
                     onClick={() => selectEnvironment(env.id)}
                     className={cn(
-                      'flex min-h-9 shrink-0 items-center gap-2 rounded-md px-2.5 text-left text-xs font-medium transition-colors sm:w-full',
+                      'flex min-h-9 shrink-0 items-center gap-2 rounded-md px-2.5 text-left text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:w-full',
                       isSelected
                         ? 'bg-accent text-accent-foreground'
                         : 'text-muted-foreground hover:bg-surface-2 hover:text-foreground'
@@ -190,10 +190,10 @@ export function EnvironmentManagerDialog({
           <section className="flex min-h-0 min-w-0 flex-1 flex-col">
             {selected ? (
               <>
-                <div className="flex shrink-0 items-start justify-between gap-3 border-b border-border px-4 py-3">
+                <div className="section-bar flex shrink-0 flex-wrap items-start justify-between gap-2 px-4 py-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <h3 className="truncate text-sm font-semibold">{selected.name}</h3>
+                      <h3 className="truncate text-[15px] font-semibold">{selected.name}</h3>
                       {selected.id === 'globals' ? <Badge>Always available</Badge> : null}
                     </div>
                     <p className="mt-0.5 text-xs text-muted-foreground">
@@ -235,8 +235,8 @@ export function EnvironmentManagerDialog({
 
                 <div className="min-h-0 flex-1 overflow-y-auto p-4">
                   {selected.variables.length === 0 ? (
-                    <div className="flex h-full flex-col items-center justify-center rounded-lg border border-dashed border-border bg-surface-2/25 px-6 py-10 text-center">
-                      <span className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground">
+                    <div className="flex h-full flex-col items-center justify-center rounded-md border border-dashed border-border bg-surface-2 px-6 py-10 text-center">
+                      <span className="mb-3 flex h-9 w-9 items-center justify-center rounded-md border border-primary/20 bg-accent text-accent-foreground">
                         <Settings2 className="h-4 w-4" aria-hidden />
                       </span>
                       <p className="text-[13px] font-semibold">No variables yet</p>
@@ -256,19 +256,19 @@ export function EnvironmentManagerDialog({
                     </div>
                   ) : (
                     <>
-                      <div className="grid grid-cols-[1fr_1fr_auto] gap-2 px-1 pb-2 text-2xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-2 rounded-t-md border border-border bg-surface-2 px-2.5 py-2 text-xs font-semibold text-muted-foreground">
                         <span>Variable</span>
                         <span>Value</span>
                         <span className="w-8" />
                       </div>
-                      <div className="space-y-2">
+                      <div className="divide-y divide-border rounded-b-md border-x border-b border-border">
                         {selected.variables.map((variable, index) => {
                           const isDuplicate =
                             variable.key.trim() && duplicateKeys.has(variable.key.trim());
                           return (
                             <div
                               key={`${selected.id}-${index}`}
-                              className="group grid grid-cols-[1fr_1fr_auto] items-center gap-2"
+                              className="group grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2 px-1.5 py-1 transition-colors hover:bg-surface-2"
                             >
                               <Input
                                 value={variable.key}
@@ -276,7 +276,7 @@ export function EnvironmentManagerDialog({
                                   update(index, { ...variable, key: event.target.value })
                                 }
                                 placeholder="base_url"
-                                className="h-9 font-mono text-xs"
+                                className="h-9 min-w-0 border-transparent bg-transparent px-1 font-mono text-xs focus:bg-surface-2"
                                 aria-label={`Variable ${index + 1} name`}
                                 aria-invalid={Boolean(isDuplicate)}
                               />
@@ -287,7 +287,7 @@ export function EnvironmentManagerDialog({
                                   update(index, { ...variable, value: event.target.value })
                                 }
                                 placeholder="https://api.example.com"
-                                className="h-9 font-mono text-xs"
+                                className="h-9 min-w-0 border-transparent bg-transparent px-1 font-mono text-xs focus:bg-surface-2"
                                 aria-label={`Variable ${index + 1} value`}
                                 autoComplete="off"
                               />

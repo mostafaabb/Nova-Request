@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import type { LucideIcon } from 'lucide-react';
 
 const shell =
-  'flex min-h-10 items-center rounded-lg border border-border bg-surface-2/60 transition-[border-color,box-shadow,background-color] duration-150 hover:border-border-strong focus-within:border-primary/60 focus-within:bg-surface focus-within:ring-2 focus-within:ring-primary/15';
+  'flex min-h-10 items-center rounded-md border border-input bg-surface-2 transition-[border-color,box-shadow,background-color] duration-150 hover:border-muted-foreground focus-within:border-primary focus-within:bg-surface focus-within:ring-2 focus-within:ring-primary/25';
 
 const shellError =
   'border-destructive/70 focus-within:border-destructive/70 focus-within:ring-destructive/15';

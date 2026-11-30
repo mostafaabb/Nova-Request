@@ -147,8 +147,8 @@ export function WorkspaceManagerDialog({
         bodyClassName="p-0"
       >
         <div className="flex min-h-[min(70dvh,580px)] flex-col md:flex-row">
-          <aside className="flex shrink-0 flex-col border-b border-border bg-surface-2/30 md:w-64 md:border-b-0 md:border-r">
-            <div className="px-4 pb-2 pt-4 text-2xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+          <aside className="flex shrink-0 flex-col border-b border-border bg-sidebar md:w-60 md:border-b-0 md:border-r">
+            <div className="px-4 pb-2 pt-4 text-xs font-semibold text-muted-foreground">
               Your workspaces
             </div>
             <div className="max-h-48 space-y-0.5 overflow-y-auto px-2 md:max-h-none md:flex-1">
@@ -160,14 +160,14 @@ export function WorkspaceManagerDialog({
                     type="button"
                     onClick={() => setActiveWorkspace(workspace.id)}
                     className={cn(
-                      'flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left transition-colors',
+                      'flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
                       isSelected
                         ? 'bg-accent text-accent-foreground'
                         : 'text-muted-foreground hover:bg-surface-2 hover:text-foreground'
                     )}
                     aria-current={isSelected ? 'true' : undefined}
                   >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-border bg-surface text-3xs font-semibold uppercase text-muted-foreground">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-surface font-mono text-3xs font-semibold uppercase text-muted-foreground">
                       {workspace.name.slice(0, 2)}
                     </span>
                     <span className="min-w-0 flex-1">
@@ -218,9 +218,9 @@ export function WorkspaceManagerDialog({
           <section className="min-w-0 flex-1 overflow-y-auto p-4 sm:p-5">
             {activeWorkspace ? (
               <>
-                <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
                   <div className="min-w-0">
-                    <h3 className="truncate text-base font-semibold tracking-[-0.01em]">
+                    <h3 className="truncate text-lg font-semibold tracking-[-0.025em]">
                       {activeWorkspace.name}
                     </h3>
                     <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
@@ -240,9 +240,9 @@ export function WorkspaceManagerDialog({
                 </div>
 
                 <div className="mt-5 rounded-lg border border-border bg-surface">
-                  <div className="flex items-center justify-between gap-3 border-b border-border px-3.5 py-3">
+                  <div className="section-bar flex items-center justify-between gap-3 rounded-t-lg px-3.5 py-3">
                     <div>
-                      <h4 className="text-xs font-semibold">Invite a teammate</h4>
+                      <h4 className="section-title">Invite a teammate</h4>
                       <p className="mt-0.5 text-2xs text-muted-foreground">
                         Owners and admins can add people to this workspace.
                       </p>
@@ -366,7 +366,7 @@ export function WorkspaceManagerDialog({
 
                 <div className="mt-4">
                   <div className="mb-2 flex items-center justify-between">
-                    <h4 className="text-xs font-semibold">Members</h4>
+                    <h4 className="section-title">Members</h4>
                     {isMembersLoading ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" aria-hidden />
                     ) : (

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { AlertCircle, ArrowRight, Lock, Mail, User } from 'lucide-react';
+import { AlertCircle, Lock, Mail, User } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuthStore } from '@/store/authStore';
 import { Button } from '@/components/ui/Button';
@@ -70,7 +70,7 @@ export default function RegisterPage() {
           Already have an account?{' '}
           <Link
             href="/auth/login"
-            className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+            className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
           >
             Sign in
           </Link>
@@ -82,7 +82,7 @@ export default function RegisterPage() {
 
         {formError ? (
           <div
-            className="flex items-start gap-2 rounded-lg border border-destructive/25 bg-destructive/[0.07] px-3 py-2.5"
+            className="flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2.5"
             role="alert"
           >
             <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-destructive" aria-hidden />
@@ -154,11 +154,10 @@ export default function RegisterPage() {
             loading={isLoading}
           >
             {isLoading ? 'Creating account…' : 'Create account'}
-            {!isLoading ? <ArrowRight className="h-4 w-4" aria-hidden /> : null}
           </Button>
         </form>
 
-        <p className="text-center text-2xs leading-relaxed text-muted-foreground">
+        <p className="text-xs leading-relaxed text-muted-foreground">
           Your workspace starts private. Invite teammates later from workspace settings.
         </p>
       </div>

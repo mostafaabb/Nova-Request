@@ -39,7 +39,7 @@ export function GoogleAuthSection({ className }: { className?: string }) {
       <div ref={containerRef} className="relative flex min-h-10 justify-center">
         {busy ? (
           <div
-            className="absolute inset-0 z-10 flex items-center justify-center rounded-lg bg-surface/90"
+            className="absolute inset-0 z-10 flex items-center justify-center rounded-md bg-surface/90"
             aria-busy="true"
             aria-label="Signing in with Google"
           >
@@ -47,7 +47,7 @@ export function GoogleAuthSection({ className }: { className?: string }) {
           </div>
         ) : null}
         {width > 0 ? (
-          <div className="overflow-hidden rounded-lg border border-border">
+          <div className="overflow-hidden rounded-md border border-border">
             <GoogleLogin
               onSuccess={async (response) => {
                 if (!response.credential) return;

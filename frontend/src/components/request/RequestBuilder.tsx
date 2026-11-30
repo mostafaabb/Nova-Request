@@ -37,7 +37,7 @@ import { TestsTab } from './TestsTab';
 const METHODS: HttpMethod[] = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'];
 
 const tabTriggerClass =
-  'group inline-flex h-10 shrink-0 items-center gap-1.5 rounded-none border-0 border-b-2 border-transparent bg-transparent px-2.5 text-xs font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/60 sm:px-3';
+  'group h-10 shrink-0 gap-1.5 rounded-none border-0 border-b-2 border-transparent px-2.5 text-xs font-medium text-muted-foreground hover:bg-surface-2 hover:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary';
 
 function CountBadge({ value }: { value: number }) {
   return (
@@ -226,74 +226,79 @@ export function RequestBuilder() {
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-background">
+    <div className="request-pane flex h-full min-h-0 flex-col bg-surface">
       <div className="shrink-0">
         <RequestTabs />
       </div>
 
-      <div className="shrink-0 border-b border-border bg-surface px-3 py-2.5">
+      <div className="shrink-0 border-b border-border bg-surface px-3 py-3 sm:px-4">
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <Select
-            value={activeTab.method}
-            onChange={(event) => updateActiveTab({ method: event.target.value as HttpMethod })}
-            className={cn(
-              'h-9 w-[5.75rem] shrink-0 bg-surface-2/60 font-mono text-xs font-semibold sm:w-24',
-              getMethodColor(activeTab.method)
-            )}
-            aria-label="HTTP method"
-          >
-            {METHODS.map((method) => (
-              <option key={method} value={method}>
-                {method}
-              </option>
-            ))}
-          </Select>
+          <div className="request-address">
+            <Select
+              value={activeTab.method}
+              onChange={(event) => updateActiveTab({ method: event.target.value as HttpMethod })}
+              wrapperClassName={cn(
+                'w-[5.75rem] border-r border-border',
+                getMethodColor(activeTab.method)
+              )}
+              className="h-9 rounded-r-none border-0 bg-transparent pl-2.5 font-mono text-xs font-bold focus:bg-accent focus:ring-0 focus-visible:outline focus-visible:-outline-offset-2"
+              aria-label="HTTP method"
+            >
+              {METHODS.map((method) => (
+                <option key={method} value={method}>
+                  {method}
+                </option>
+              ))}
+            </Select>
 
-          <Input
-            placeholder="https://api.example.com/v1/resource or {{base_url}}/users"
-            value={activeTab.url}
-            onChange={(event) => updateActiveTab({ url: event.target.value })}
-            className="h-9 min-w-0 flex-1 bg-surface-2/60 font-mono text-xs focus:bg-surface"
-            onKeyDown={(event) => {
-              if (event.key === 'Enter') {
-                event.preventDefault();
-                sendNow();
-              }
-            }}
-            aria-label="Request URL"
-            spellCheck={false}
-            autoComplete="off"
-            enterKeyHint="send"
-          />
+            <Input
+              placeholder="https://api.example.com/v1/resource or {{base_url}}/users"
+              value={activeTab.url}
+              onChange={(event) => updateActiveTab({ url: event.target.value })}
+              className="h-9 min-w-0 rounded-l-none border-0 bg-transparent px-2.5 font-mono text-[13px] focus:bg-transparent focus:ring-0"
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                  event.preventDefault();
+                  sendNow();
+                }
+              }}
+              aria-label="Request URL"
+              spellCheck={false}
+              autoComplete="off"
+              enterKeyHint="send"
+            />
+          </div>
 
-          <Button
-            variant="primary"
-            onClick={sendNow}
-            disabled={activeTab.isLoading}
-            className="h-9 shrink-0 px-2.5 sm:px-4"
-            aria-label={activeTab.isLoading ? 'Sending request' : 'Send request'}
-          >
-            {activeTab.isLoading ? (
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-            ) : (
-              <Send className="h-4 w-4" aria-hidden />
-            )}
-            <span className="hidden sm:inline">{activeTab.isLoading ? 'Sending' : 'Send'}</span>
-          </Button>
+          <div className="request-toolbar-actions flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <Button
+              variant="primary"
+              onClick={sendNow}
+              disabled={activeTab.isLoading}
+              className="h-[38px] min-w-[38px] shrink-0 px-2.5"
+              aria-label={activeTab.isLoading ? 'Sending request' : 'Send request'}
+            >
+              {activeTab.isLoading ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              ) : (
+                <Send className="h-4 w-4" aria-hidden />
+              )}
+              <span>{activeTab.isLoading ? 'Sending' : 'Send'}</span>
+            </Button>
 
-          <Button
-            variant="outline"
-            onClick={openSaveModal}
-            className="h-9 w-9 shrink-0 px-0 sm:w-auto sm:px-3"
-            aria-label="Save request"
-            title="Save request"
-          >
-            <Save className="h-4 w-4" aria-hidden />
-            <span className="hidden sm:inline">Save</span>
-          </Button>
+            <Button
+              variant="outline"
+              onClick={openSaveModal}
+              className="h-[38px] min-w-[38px] shrink-0 px-2.5"
+              aria-label="Save request"
+              title="Save request"
+            >
+              <Save className="h-4 w-4" aria-hidden />
+              <span>Save</span>
+            </Button>
+          </div>
         </div>
 
-        <div className="mt-1.5 flex items-center justify-between gap-3 text-2xs text-muted-foreground">
+        <div className="mt-2 flex items-center justify-between gap-3 text-2xs text-muted-foreground">
           <span className="flex min-w-0 items-center gap-1.5">
             <span
               className={cn(
@@ -318,7 +323,7 @@ export function RequestBuilder() {
               </>
             ) : null}
           </span>
-          <span className="hidden shrink-0 items-center gap-1.5 md:flex">
+          <span className="request-shortcut shrink-0 items-center gap-1.5">
             <Keyboard className="h-3 w-3" aria-hidden />
             <kbd className="kbd h-4 min-w-4 px-1 text-[9px]">Ctrl</kbd>
             <span aria-hidden>/</span>
@@ -329,8 +334,8 @@ export function RequestBuilder() {
       </div>
 
       <Tabs defaultValue="params" className="flex min-h-0 flex-1 flex-col">
-        <div className="shrink-0 border-b border-border bg-background px-2">
-          <TabsList className="flex h-10 w-full items-stretch justify-start gap-0 overflow-x-auto rounded-none border-0 bg-transparent p-0 no-scrollbar">
+        <div className="section-bar shrink-0 px-2">
+          <TabsList className="scrollbar-thin flex h-auto min-h-10 w-full items-stretch justify-start gap-0 overflow-x-auto rounded-none border-0 bg-transparent p-0">
             <TabsTrigger value="params" className={tabTriggerClass}>
               <SlidersHorizontal className="hidden h-3.5 w-3.5 sm:block" aria-hidden />
               Params
@@ -363,7 +368,7 @@ export function RequestBuilder() {
           </TabsList>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="min-h-0 flex-1 overflow-y-auto bg-surface">
           <TabsContent value="params" className="m-0 mt-0 p-3 focus-visible:outline-none sm:p-4">
             <ParamsEditor variant="query" />
           </TabsContent>

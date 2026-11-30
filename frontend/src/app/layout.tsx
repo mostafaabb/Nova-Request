@@ -1,20 +1,17 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { Toaster } from 'react-hot-toast';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { AuthProviders } from '@/components/auth/AuthProviders';
 
-const inter = Inter({ subsets: ['latin'], display: 'swap' });
+const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-mono' });
 
 const themeScript = `
 (function () {
   try {
-    var stored = localStorage.getItem('theme');
-    var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var dark = stored === 'light' ? false : stored === 'dark' ? true : (!stored ? true : systemDark);
-    document.documentElement.classList.toggle('dark', dark);
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.classList.add('dark');
+    document.documentElement.dataset.theme = 'dark';
   } catch (e) {
     document.documentElement.classList.add('dark');
   }
@@ -44,35 +41,28 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={inter.className}>
+      <body className={`font-sans ${jetbrainsMono.variable}`}>
         <ThemeProvider>
           <AuthProviders>
             {children}
             <Toaster
               position="bottom-right"
-              gutter={10}
               toastOptions={{
                 duration: 3600,
                 style: {
                   background: 'hsl(var(--surface-2))',
                   color: 'hsl(var(--foreground))',
                   border: '1px solid hsl(var(--border))',
-                  borderRadius: '10px',
+                  borderRadius: '0.5rem',
                   boxShadow: '0 16px 48px -16px hsl(0 0% 0% / 0.6)',
                   fontSize: '13px',
                   padding: '10px 14px',
                 },
                 success: {
-                  iconTheme: {
-                    primary: 'hsl(var(--success))',
-                    secondary: 'hsl(var(--surface-2))',
-                  },
+                  iconTheme: { primary: 'hsl(var(--success))', secondary: 'hsl(var(--surface-2))' },
                 },
                 error: {
-                  iconTheme: {
-                    primary: 'hsl(var(--destructive))',
-                    secondary: 'hsl(var(--surface-2))',
-                  },
+                  iconTheme: { primary: 'hsl(var(--destructive))', secondary: 'hsl(var(--surface-2))' },
                 },
               }}
             />

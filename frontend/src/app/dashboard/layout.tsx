@@ -79,7 +79,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   if (isLoading) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center gap-3 bg-background">
+      <div className="flex h-dvh flex-col items-center justify-center gap-3 bg-background" role="status">
         <NovaMark size={38} className="animate-pulse" />
         <p className="text-xs text-muted-foreground">Loading your workspace…</p>
       </div>
@@ -98,7 +98,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   };
 
   return (
-    <div className="flex h-screen min-h-0 flex-col overflow-hidden bg-background text-foreground">
+    <div className="flex h-dvh min-h-0 flex-col overflow-hidden bg-background text-foreground">
       <a
         href="#main-content"
         className="sr-only z-[300] rounded-md bg-primary px-3 py-2 text-xs font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
@@ -116,7 +116,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div
           className={cn(
             'hidden shrink-0 transition-[width] duration-200 ease-out lg:block',
-            collapsed ? 'w-[60px]' : 'w-[264px]'
+            collapsed ? 'w-16' : 'w-[248px] xl:w-[264px]'
           )}
         >
           <Sidebar {...sidebarProps} />
@@ -132,7 +132,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           {isBuilder ? (
             <div className="flex h-full min-h-0 flex-col">{children}</div>
           ) : (
-            <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+            <div className="mx-auto w-full max-w-[80rem] px-4 py-5 sm:px-6 lg:px-8 lg:py-7">
               <PendingInvitationsBanner />
               {children}
             </div>
@@ -144,7 +144,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div className="fixed inset-0 z-[150] lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
           <button
             type="button"
-            className="absolute inset-0 bg-black/60 backdrop-blur-[1px]"
+            className="absolute inset-0 bg-slate-950/60"
             onClick={() => setMobileOpen(false)}
             aria-label="Close navigation"
           />
